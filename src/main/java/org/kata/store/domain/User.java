@@ -31,6 +31,10 @@ public class User {
             throw new IllegalArgumentException("Name cannot be null or empty");
         }
 
+        if (surname.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+
         this.id = id;
         this.name = name;
         this.surname = surname;
