@@ -70,6 +70,22 @@ class OrderTest {
 
         // Act & Assert
         assertThrows(IllegalStateException.class, () -> order.changeStatus(OrderStatus.DISPATCHED));
+
+    }
+
+    @Test
+    public void shouldNotChangeStatusWhenDelivered() {
+
+        // Arrange
+        Order order = new Order("order-1", "user-1", new BigDecimal(("25.50")));
+
+        order.changeStatus(OrderStatus.PROCESSED);
+        order.changeStatus(OrderStatus.DISPATCHED);
+        order.changeStatus(OrderStatus.DELIVERED);
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> order.changeStatus(OrderStatus.DRAFT));
+
     }
 
 }
