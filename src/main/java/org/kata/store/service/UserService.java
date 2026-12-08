@@ -15,12 +15,26 @@ import org.kata.store.repository.UserRepository;
 
 public class UserService {
 
+    // Fields
     private final UserRepository userRepository;
 
+    // Constructors
+    /**
+     * Constructor for objects of class {@code UserService} with the given {@link UserRepository}.
+     *
+     * @param userRepository the repository used to persist users
+     */
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
+
+    // Business Logic
+    /**
+     * Registers or saves a {@link User} through the repository.
+     *
+     * @param user the {@link User} to save
+     */
     public void registerUser(User user) {
         userRepository.save(user);
     }
