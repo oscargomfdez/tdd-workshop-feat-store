@@ -22,6 +22,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.mockito.Mockito.verify;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -43,4 +46,20 @@ class UserServiceTest {
         verify(userRepository).save(user);
 
     }
+
+    @Test
+    void shouldRejectUserWithDuplicatedId() {
+        // Arrange
+        UserService userService = new UserService(userRepository);
+        User user = new User("user-1", "Oscar", "Gomez");
+
+        when(userRepository.existsById("user-1")).thenReturn(true);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () ->
+                userService.registerUser(user)
+        );
+        verify(userRepository, never()).save(user);
+    }
+
 }
