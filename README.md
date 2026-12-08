@@ -75,7 +75,7 @@ Cada clase tiene comentarios con los requisitos que le tocan e ideas de tests. *
 | `mvn verify` | Lo anterior y las pruebas de integración (`*IT`, con `maven-failsafe-plugin`) | Solo si usas Testcontainers |
 | `mvn clean verify sonar:sonar -Dsonar.token=TU_TOKEN` | Análisis en SonarQube con la cobertura de JaCoCo | Sí (SonarQube con `docker-compose up`) |
 
-SonarQube estará en http://localhost:9000 y el proyecto aparecerá como **kata-store**. Si `docker-compose up` falla con `vm.max_map_count`, ejecuta `sudo sysctl -w vm.max_map_count=262144` (diapositivas 55–64)
+SonarQube estará en http://localhost:9000 y el proyecto aparecerá como **test-store**. Si `docker-compose up` falla con `vm.max_map_count`, ejecuta `sudo sysctl -w vm.max_map_count=262144` (diapositivas 55–64)
 
 ## Criterios de evaluación
 
