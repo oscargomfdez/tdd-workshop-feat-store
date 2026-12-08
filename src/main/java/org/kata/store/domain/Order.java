@@ -66,7 +66,19 @@ public class Order {
             throw new IllegalStateException("Cannot skip order status");
         }
 
+        if (status == OrderStatus.DELIVERED) {
+            throw new IllegalStateException("Delivered order cannot change status");
+        }
+
         if (status == OrderStatus.DRAFT && newStatus == OrderStatus.PROCESSED) {
+            status = newStatus;
+        }
+
+        if (status == OrderStatus.PROCESSED && newStatus == OrderStatus.DISPATCHED) {
+            status = newStatus;
+        }
+
+        if (status == OrderStatus.DISPATCHED && newStatus == OrderStatus.DELIVERED) {
             status = newStatus;
         }
 
