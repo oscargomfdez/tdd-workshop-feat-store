@@ -43,6 +43,7 @@ class OrderServiceTest {
 
     @Test
     public void shouldCreateOrderInDraftForExistingUser() {
+
         // Arrange
         OrderService orderService = new OrderService(userRepository, orderRepository);
 
@@ -55,6 +56,38 @@ class OrderServiceTest {
         assertEquals(OrderStatus.DRAFT, order.getStatus());
         verify(userRepository).existsById("user-1");
         verify(orderRepository).save(order);
+
+    }
+
+    @Test
+    void shouldRejectOrderForUnknownUser() {
+
+        // Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        when(userRepository.existsById("unknown-user")).thenReturn(false);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class,
+                () -> orderService.createOrder("order-1", "unknown-user", new BigDecimal("25.50")));
+
+    }
+
+    @Test
+    void shouldNotSaveOrderWhenUserDoesNotExist() {
+
+        // Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        when(userRepository.existsById("unknown-user")).thenReturn(false);
+
+        // Act
+        assertThrows(IllegalArgumentException.class,
+                () -> orderService.createOrder("order-1", "unknown-user", new BigDecimal("25.50")));
+
+        // Assert
+        verify(orderRepository, never()).save(org.mockito.ArgumentMatchers.any(Order.class));
+
     }
 
 }
