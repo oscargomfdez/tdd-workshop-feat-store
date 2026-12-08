@@ -31,7 +31,7 @@ public class User {
             throw new IllegalArgumentException("Name cannot be null or empty");
         }
 
-        if (surname.isEmpty()) {
+        if (surname == null || surname.isEmpty()) {
             throw new IllegalArgumentException("Name cannot be empty");
         }
 
