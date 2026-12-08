@@ -37,12 +37,25 @@ public class UserService {
      */
     public void registerUser(User user) {
 
+        // Preconditions
+        validateUserId(user);
+
+        // Main algorithms
+        userRepository.save(user);
+
+    }
+
+    // Helper methods
+    /**
+     * Validates that no user with the given {@code user}'s identifier already exists.
+     *
+     * @param user the {@link User} whose identifier is checked for duplicates
+     * @throws IllegalArgumentException if a user with the same {@code id} already exists
+     */
+    private void validateUserId(User user) {
         if (userRepository.existsById(user.getId())) {
             throw new IllegalArgumentException("User with id " + user.getId() + " already exists");
         }
-
-        userRepository.save(user);
-
     }
 
 }
