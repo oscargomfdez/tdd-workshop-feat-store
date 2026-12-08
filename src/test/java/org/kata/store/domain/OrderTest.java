@@ -16,5 +16,24 @@ package org.kata.store.domain;
  *   - Patrón AAA: // Arrange, // Act, // Assert.
  *   - Haz un commit en rojo, otro en verde y otro tras refactorizar.
  */
+
+import org.junit.jupiter.api.*;
+import java.math.BigDecimal;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class OrderTest {
+
+    @Test
+    public void shouldStartInDraftStatus() {
+
+        // Arrange
+        Order order = new Order("order-1", "user-1", new BigDecimal(("25.50")));
+
+        // Act
+        OrderStatus status = order.getStatus();
+
+        // Assert
+        assertEquals(OrderStatus.DRAFT, status);
+    }
+
 }
