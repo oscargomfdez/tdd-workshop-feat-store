@@ -36,7 +36,13 @@ public class UserService {
      * @param user the {@link User} to save
      */
     public void registerUser(User user) {
+
+        if (userRepository.existsById(user.getId())) {
+            throw new IllegalArgumentException("User with id " + user.getId() + " already exists");
+        }
+
         userRepository.save(user);
+
     }
 
 }
