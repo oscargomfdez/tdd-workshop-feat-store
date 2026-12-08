@@ -27,8 +27,8 @@ public class User {
      */
     public User(String id, String name, String surname) {
 
-        if (name.isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be empty");
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be null or empty");
         }
 
         this.id = id;
