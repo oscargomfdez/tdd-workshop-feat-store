@@ -35,6 +35,10 @@ public class Order {
      */
     public Order(String id, String userId, BigDecimal price) {
 
+        if (price.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Price must be greater than zero");
+        }
+
         this.id = id;
         this.userId = userId;
         this.price = price;
