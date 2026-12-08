@@ -74,7 +74,6 @@ public class OrderService {
     public void advanceOrder(Order order, OrderStatus newStatus) {
 
         order.changeStatus(newStatus);
-
         orderRepository.save(order);
 
     }

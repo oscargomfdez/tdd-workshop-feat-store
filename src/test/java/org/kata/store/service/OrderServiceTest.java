@@ -120,4 +120,19 @@ class OrderServiceTest {
 
     }
 
+    @Test
+    public void shouldRejectInvalidStatusTransition() {
+
+        // Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        Order order = new Order("order-1", "user-1", new BigDecimal("25.50"));
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> orderService.advanceOrder(order, OrderStatus.DISPATCHED));
+
+        verify(orderRepository, never()).save(org.mockito.ArgumentMatchers.any(Order.class));
+
+    }
+
 }
