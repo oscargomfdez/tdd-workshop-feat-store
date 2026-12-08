@@ -17,9 +17,11 @@ package org.kata.store.domain;
  *   - Haz un commit en rojo, otro en verde y otro tras refactorizar.
  */
 
-import org.junit.jupiter.api.*;
 import java.math.BigDecimal;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import static org.junit.jupiter.api.Assertions.*;
 
 class OrderTest {
 
@@ -34,6 +36,12 @@ class OrderTest {
 
         // Assert
         assertEquals(OrderStatus.DRAFT, status);
+    }
+
+    @ParameterizedTest
+    @ValueSource(doubles = {0, -10})
+    public void shouldRejectPriceLowerOrEqualThanZero(double price) {
+        assertThrows(IllegalArgumentException.class, () -> new Order("order-1", "user-1", BigDecimal.valueOf(price)));
     }
 
 }
