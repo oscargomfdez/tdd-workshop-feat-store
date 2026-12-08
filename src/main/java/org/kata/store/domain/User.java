@@ -11,24 +11,53 @@ package org.kata.store.domain;
  */
 public class User {
 
+    // Fields
     private final String id;
     private final String name;
     private final String surname;
 
+
+    // Constructors
+    /**
+     * Constructor for objects of class Order with id, name and surname
+     *
+     * @param id the unique identifier of the user
+     * @param name the first name of the user
+     * @param surname the surname of the user
+     */
     public User(String id, String name, String surname) {
+
         this.id = id;
         this.name = name;
         this.surname = surname;
+
     }
 
+
+    // Getters
+    /**
+     * Returns the current value of the id field
+     *
+     * @return The current value of the id field
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Returns the current value of the name field
+     *
+     * @return The current value of the name field
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the current value of the surname field
+     *
+     * @return The current value of the surname field
+     */
     public String getSurname() {
         return surname;
     }
