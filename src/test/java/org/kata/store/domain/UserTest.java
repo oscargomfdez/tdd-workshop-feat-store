@@ -34,7 +34,7 @@ class UserTest {
         // Arrange
         String id = "user-1";
         String name = "";
-        String surname = "Gomez";
+        String surname = "Gómez";
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> new User(id, name, surname));
@@ -47,7 +47,20 @@ class UserTest {
         // Arrange
         String id = "user-1";
         String name = null;
-        String surname = "Gomez";
+        String surname = "Gómez";
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> new User(id, name, surname));
+
+    }
+
+    @Test
+    public void shouldRejectEmptySurname() {
+
+        // Arrange
+        String id = "user-1";
+        String name = "Óscar";
+        String surname = "";
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> new User(id, name, surname));
