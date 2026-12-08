@@ -59,28 +59,21 @@ public class Order {
     }
 
 
-    // Bussines logic
+    // Business logiC
+    /**
+     * Updates the order status if {@code newStatus} is the next allowed status
+     * according to the current status.
+     *
+     * @param newStatus the new status to assign to the order
+     * @throws IllegalStateException if {@code newStatus} is not the allowed next status
+     */
     public void changeStatus(OrderStatus newStatus) {
 
-        if (status == OrderStatus.DRAFT && newStatus != OrderStatus.PROCESSED) {
-            throw new IllegalStateException("Cannot skip order status");
+        if (newStatus != status.next()) {
+            throw new IllegalStateException("Invalid status transition");
         }
 
-        if (status == OrderStatus.DELIVERED) {
-            throw new IllegalStateException("Delivered order cannot change status");
-        }
-
-        if (status == OrderStatus.DRAFT && newStatus == OrderStatus.PROCESSED) {
-            status = newStatus;
-        }
-
-        if (status == OrderStatus.PROCESSED && newStatus == OrderStatus.DISPATCHED) {
-            status = newStatus;
-        }
-
-        if (status == OrderStatus.DISPATCHED && newStatus == OrderStatus.DELIVERED) {
-            status = newStatus;
-        }
+        status = newStatus;
 
     }
 

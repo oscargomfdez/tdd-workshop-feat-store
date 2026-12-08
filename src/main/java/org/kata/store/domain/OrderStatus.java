@@ -17,5 +17,21 @@ public enum OrderStatus {
     DRAFT,
     PROCESSED,
     DISPATCHED,
-    DELIVERED
+    DELIVERED;
+
+    /**
+     * Returns the next allowed status in the order lifecycle, or {@code null}
+     * if the order is already in {@link #DELIVERED}.
+     *
+     * @return the next {@link OrderStatus}, or {@code null} if no further
+     *         transition is allowed
+     */
+    public OrderStatus next() {
+        return switch (this) {
+            case DRAFT -> PROCESSED;
+            case PROCESSED -> DISPATCHED;
+            case DISPATCHED -> DELIVERED;
+            case DELIVERED -> null;
+        };
+    }
 }
