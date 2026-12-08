@@ -19,6 +19,7 @@ package org.kata.store.domain;
 
 import java.math.BigDecimal;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
@@ -59,6 +60,16 @@ class OrderTest {
         // Assert
         assertEquals(OrderStatus.PROCESSED, order.getStatus());
 
+    }
+
+    @Test
+    public void shouldNotSkipFromDraftToDispatched() {
+
+        // Arrange
+        Order order = new Order("order-1", "user-1", new BigDecimal(("25.50")));
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> order.changeStatus(OrderStatus.DISPATCHED));
     }
 
 }
