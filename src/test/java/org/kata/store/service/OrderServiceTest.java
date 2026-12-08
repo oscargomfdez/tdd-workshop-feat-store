@@ -100,6 +100,24 @@ class OrderServiceTest {
                 () -> orderService.createOrder("order-1", "user-1", BigDecimal.ZERO));
 
         verify(orderRepository, never()).save(org.mockito.ArgumentMatchers.any(Order.class));
+
+    }
+
+    @Test
+    void shouldAdvanceOrderToNextStatus() {
+
+        // Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        Order order = new Order("order-1", "user-1", new BigDecimal("25.50"));
+
+        // Act
+        orderService.advanceOrder(order, OrderStatus.PROCESSED);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, order.getStatus());
+        verify(orderRepository).save(order);
+
     }
 
 }
