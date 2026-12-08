@@ -37,7 +37,7 @@ public class Order {
      */
     public Order(String id, String userId, BigDecimal price) {
 
-        validateTotalAmount((price));
+        validatePrice(price);
 
         this.id = id;
         this.userId = userId;
@@ -86,7 +86,7 @@ public class Order {
      * @throws IllegalArgumentException if {@code price} is {@code null} or
      *         less than or equal to {@code 0}
      */
-    private void validateTotalAmount(BigDecimal price) {
+    private void validatePrice(BigDecimal price) {
         if (price == null || price.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Order total amount must be greater than zero");
         }
