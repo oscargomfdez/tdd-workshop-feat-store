@@ -10,5 +10,11 @@ package org.kata.store.repository;
  * comprobar si existe). Para la prueba de integración puedes crear una implementación en memoria
  * o, como extra, una con PostgreSQL probada con Testcontainers.
  */
+
+import org.kata.store.domain.User;
+
 public interface UserRepository {
+
+    void save(User user);
+
 }

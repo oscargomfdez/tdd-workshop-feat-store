@@ -13,5 +13,34 @@ package org.kata.store.service;
  * Pista: puedes crear los mocks con mock(UserRepository.class) o con
  * @ExtendWith(MockitoExtension.class) y @Mock.
  */
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.kata.store.domain.User;
+import org.kata.store.repository.UserRepository;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.mockito.Mockito.verify;
+
+@ExtendWith(MockitoExtension.class)
 class UserServiceTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Test
+    public void shouldSaveNewUser() {
+
+        // Arrange
+        UserService userService = new UserService(userRepository);
+        User user = new User("user-1", "Oscar", "Gomez");
+
+        // Act
+        userService.registerUser(user);
+
+        // Assert
+        verify(userRepository).save(user);
+
+    }
 }
