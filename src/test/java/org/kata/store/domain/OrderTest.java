@@ -87,4 +87,11 @@ class OrderTest {
 
     }
 
+    @Test
+    void shouldRejectNullPrice() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Order("order-1", "user-1", null)
+        );
+    }
+
 }
