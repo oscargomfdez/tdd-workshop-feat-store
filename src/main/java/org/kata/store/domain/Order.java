@@ -32,12 +32,12 @@ public class Order {
      * @param id represents the new value for the id field
      * @param userId represents the new value for the userId field
      * @param price represents the new value for the price field
+     * @throws IllegalArgumentException if {@code price} is {@code null} or
+     *         less than or equal to {@code 0}
      */
     public Order(String id, String userId, BigDecimal price) {
 
-        if (price.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Price must be greater than zero");
-        }
+        validateTotalAmount((price));
 
         this.id = id;
         this.userId = userId;
@@ -59,7 +59,7 @@ public class Order {
     }
 
 
-    // Business logiC
+    // Business logic
     /**
      * Updates the order status if {@code newStatus} is the next allowed status
      * according to the current status.
@@ -75,6 +75,21 @@ public class Order {
 
         status = newStatus;
 
+    }
+
+    // Helper methods
+    /**
+     * Validates that the given order price is not {@code null} and is
+     * strictly greater than zero.
+     *
+     * @param price the amount to validate
+     * @throws IllegalArgumentException if {@code price} is {@code null} or
+     *         less than or equal to {@code 0}
+     */
+    private void validateTotalAmount(BigDecimal price) {
+        if (price == null || price.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Order total amount must be greater than zero");
+        }
     }
 
 }
