@@ -13,5 +13,46 @@ package org.kata.store.domain;
  * Pista: para el precio, piensa en los casos límite (0, negativo, decimales).
  * Un @ParameterizedTest te ahorra repetir tests casi iguales.
  */
+
+import java.math.BigDecimal;
+
 public class Order {
+
+    // Fields
+    private final String id;
+    private final String userId;
+    private final BigDecimal price;
+    private OrderStatus status;
+
+
+    // Constructors
+    /**
+     * Constructor for objects of class Order with id, userId and price, starting in DRAFT status
+     *
+     * @param id represents the new value for the id field
+     * @param userId represents the new value for the userId field
+     * @param price represents the new value for the price field
+     */
+    public Order(String id, String userId, BigDecimal price) {
+
+        this.id = id;
+        this.userId = userId;
+        this.price = price;
+        this.status = OrderStatus.DRAFT;
+
+    }
+
+
+    // Getters
+    /**
+     * Returns the current value of the status field
+     *
+     * @return The current value of the status field
+     */
+    public OrderStatus getStatus() {
+
+        return status;
+
+    }
+
 }
