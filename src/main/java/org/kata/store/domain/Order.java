@@ -22,7 +22,7 @@ public class Order {
     private final String id;
     private final String userId;
     private final BigDecimal price;
-    private OrderStatus status;
+    private OrderStatus status = OrderStatus.DRAFT;
 
 
     // Constructors
@@ -38,7 +38,6 @@ public class Order {
         this.id = id;
         this.userId = userId;
         this.price = price;
-        this.status = OrderStatus.DRAFT;
 
     }
 
