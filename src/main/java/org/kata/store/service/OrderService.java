@@ -31,7 +31,14 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public Order createOrder(String id, String userId, BigDecimal price) {
-        return null;
+    public Order createOrder(String orderId, String userId, BigDecimal price) {
+
+        if (!userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User with id " + userId + " does not exist");
+        }
+
+        Order order = new Order(orderId, userId, price);
+        orderRepository.save(order);
+        return order;
     }
 }
