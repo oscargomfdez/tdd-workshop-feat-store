@@ -104,7 +104,7 @@ class OrderServiceTest {
     }
 
     @Test
-    void shouldAdvanceOrderToNextStatus() {
+    public void shouldAdvanceOrderToNextStatus() {
 
         // Arrange
         OrderService orderService = new OrderService(userRepository, orderRepository);

@@ -15,10 +15,8 @@ package org.kata.store.service;
  *   - Mock: verify(orderRepository).save(...) para comprobar que el pedido se guarda.
  */
 
-import org.kata.store.domain.Order;
-import org.kata.store.domain.OrderStatus;
-import org.kata.store.repository.OrderRepository;
-import org.kata.store.repository.UserRepository;
+import org.kata.store.domain.*;
+import org.kata.store.repository.*;
 
 import java.math.BigDecimal;
 
@@ -67,6 +65,12 @@ public class OrderService {
         return order;
     }
 
+    /**
+     * Advances an order to the requested next status and saves it.
+     *
+     * @param order order whose status must change
+     * @param newStatus next status to assign
+     */
     public void advanceOrder(Order order, OrderStatus newStatus) {
 
         order.changeStatus(newStatus);
