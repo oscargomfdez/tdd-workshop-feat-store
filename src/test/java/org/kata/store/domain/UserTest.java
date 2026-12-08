@@ -12,7 +12,7 @@ package org.kata.store.domain;
  */
 
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class UserTest {
 
@@ -26,6 +26,19 @@ class UserTest {
         assertEquals("user-1", user.getId());
         assertEquals("Óscar", user.getName());
         assertEquals("Gómez", user.getSurname());
+    }
+
+    @Test
+    public void shouldRejectEmptyName() {
+
+        // Arrange
+        String id = "user-1";
+        String name = "";
+        String surname = "Gomez";
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> new User(id, name, surname));
+
     }
 
 }
