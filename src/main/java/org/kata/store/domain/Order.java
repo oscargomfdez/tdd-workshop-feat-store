@@ -62,6 +62,10 @@ public class Order {
     // Bussines logic
     public void changeStatus(OrderStatus newStatus) {
 
+        if (status == OrderStatus.DRAFT && newStatus == OrderStatus.PROCESSED) {
+            status = newStatus;
+        }
+
     }
 
 }
