@@ -24,17 +24,15 @@ public class User {
      * @param id the unique identifier of the user
      * @param name the first name of the user
      * @param surname the surname of the user
+     * @throws IllegalArgumentException if {@code name} or {@code surname} is {@code null} or empty
      */
     public User(String id, String name, String surname) {
 
-        if (name == null || name.isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be null or empty");
-        }
+        // Preconditions
+        validateRequiredField(name, "Name");
+        validateRequiredField(surname, "Surname");
 
-        if (surname == null || surname.isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be empty");
-        }
-
+        // Main algorithms
         this.id = id;
         this.name = name;
         this.surname = surname;
@@ -69,4 +67,22 @@ public class User {
     public String getSurname() {
         return surname;
     }
+
+
+    // Helper methods
+    /**
+     * Validates that a required text field is neither {@code null} nor empty.
+     *
+     * @param value the field value to validate
+     * @param fieldName the logical name of the field used in the exception message
+     * @throws IllegalArgumentException if {@code value} is {@code null} or empty
+     */
+    private void validateRequiredField(String value, String fieldName) {
+        if (value == null || value.isEmpty()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be null or empty"
+            );
+        }
+    }
+
 }
