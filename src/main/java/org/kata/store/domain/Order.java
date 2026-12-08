@@ -58,4 +58,10 @@ public class Order {
 
     }
 
+
+    // Bussines logic
+    public void changeStatus(OrderStatus newStatus) {
+
+    }
+
 }

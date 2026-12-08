@@ -36,12 +36,29 @@ class OrderTest {
 
         // Assert
         assertEquals(OrderStatus.DRAFT, status);
+
     }
 
     @ParameterizedTest
     @ValueSource(doubles = {0, -10})
     public void shouldRejectPriceLowerOrEqualThanZero(double price) {
+
         assertThrows(IllegalArgumentException.class, () -> new Order("order-1", "user-1", BigDecimal.valueOf(price)));
+
+    }
+
+    @Test
+    public void shouldMoveFromDraftToProcessed() {
+
+        // Arrange
+        Order order = new Order("order-1", "user-1", new BigDecimal(("25.50")));
+
+        // Act
+        order.changeStatus(OrderStatus.PROCESSED);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, order.getStatus());
+
     }
 
 }
