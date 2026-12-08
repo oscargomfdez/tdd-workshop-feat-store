@@ -62,4 +62,17 @@ class UserServiceTest {
         verify(userRepository, never()).save(user);
     }
 
+    @Test
+    void shouldNotSaveUserWithDuplicatedId() {
+        // Arrange
+        UserService userService = new UserService(userRepository);
+        User user = new User("user-1", "Oscar", "Gomez");
+
+        when(userRepository.existsById("user-1")).thenReturn(true);
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> userService.registerUser(user));
+        verify(userRepository, never()).save(user);
+    }
+
 }
