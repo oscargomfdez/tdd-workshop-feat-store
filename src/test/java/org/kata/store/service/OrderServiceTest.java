@@ -20,10 +20,8 @@ package org.kata.store.service;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.kata.store.domain.Order;
-import org.kata.store.domain.OrderStatus;
-import org.kata.store.repository.OrderRepository;
-import org.kata.store.repository.UserRepository;
+import org.kata.store.domain.*;
+import org.kata.store.repository.*;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
