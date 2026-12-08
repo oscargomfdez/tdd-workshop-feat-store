@@ -10,4 +10,19 @@ package org.kata.store.domain;
  *   - Si no se cumple, se lanza una excepción con un mensaje claro.
  */
 public class User {
+
+    public User(String id, String name, String surname) {
+    }
+
+    public String getId() {
+        return null;
+    }
+
+    public String getName() {
+        return null;
+    }
+
+    public String getSurname() {
+        return null;
+    }
 }
