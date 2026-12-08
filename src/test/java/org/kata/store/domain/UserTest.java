@@ -24,8 +24,8 @@ class UserTest {
 
         // Act & Assert
         assertEquals("user-1", user.getId());
-        assertEquals("Oscar", user.getName());
-        assertEquals("Gomez", user.getSurname());
+        assertEquals("Óscar", user.getName());
+        assertEquals("Gómez", user.getSurname());
     }
 
 }
