@@ -17,5 +17,45 @@ package org.kata.store.service;
  *   - Stub: la dependencia devuelve un valor fijo y compruebas el resultado (estado).
  *   - Mock: compruebas con verify que el servicio llamó a la dependencia (comportamiento).
  */
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.kata.store.domain.Order;
+import org.kata.store.domain.OrderStatus;
+import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.UserRepository;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock
+    private OrderRepository orderRepository;
+
+    @Test
+    public void shouldCreateOrderInDraftForExistingUser() {
+        // Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        when(userRepository.existsById("user-1")).thenReturn(true);
+
+        // Act
+        Order order = orderService.createOrder("order-1", "user-1", new BigDecimal("25.50"));
+
+        // Assert
+        assertEquals(OrderStatus.DRAFT, order.getStatus());
+        verify(userRepository).existsById("user-1");
+        verify(orderRepository).save(order);
+    }
+
 }

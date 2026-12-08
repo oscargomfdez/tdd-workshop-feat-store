@@ -8,5 +8,12 @@ package org.kata.store.repository;
  * Pista: con verify() de Mockito puedes comprobar que el servicio guarda el pedido con los datos correctos,
  * y con never() que NO lo guarda cuando la validación falla.
  */
+
+import org.kata.store.domain.Order;
+
+
 public interface OrderRepository {
+
+    void save(Order order);
+
 }

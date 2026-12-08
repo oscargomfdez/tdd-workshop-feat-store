@@ -14,5 +14,24 @@ package org.kata.store.service;
  *   - Stub: when(userRepository.existsById(...)).thenReturn(false) para probar el usuario inexistente.
  *   - Mock: verify(orderRepository).save(...) para comprobar que el pedido se guarda.
  */
+
+import org.kata.store.domain.Order;
+import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.UserRepository;
+
+import java.math.BigDecimal;
+
 public class OrderService {
+
+    private final UserRepository userRepository;
+    private final OrderRepository orderRepository;
+
+    public OrderService(UserRepository userRepository, OrderRepository orderRepository) {
+        this.userRepository = userRepository;
+        this.orderRepository = orderRepository;
+    }
+
+    public Order createOrder(String id, String userId, BigDecimal price) {
+        return null;
+    }
 }
