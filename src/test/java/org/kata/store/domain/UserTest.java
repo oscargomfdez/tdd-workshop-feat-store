@@ -67,4 +67,17 @@ class UserTest {
 
     }
 
+    @Test
+    public void shouldRejectNullSurname() {
+
+        // Arrange
+        String id = "user-1";
+        String name = "Óscar";
+        String surname = null;
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> new User(id, name, surname));
+
+    }
+
 }
