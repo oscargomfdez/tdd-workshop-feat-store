@@ -123,4 +123,4 @@ Tienes ejemplos resueltos de Mockito, Cucumber y Testcontainers en la rama `feat
 
 ## Mi captura de SonarQube
 
-<!-- Sustituye esta línea por tu captura: ![Cobertura en SonarQube](docs/sonar.png) -->
+![Análisis de SonarQube](docs/sonarqube-analysis.png)
